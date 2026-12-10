@@ -8,10 +8,10 @@
 
   const DEFAULT_CATEGORIES = [
     'Clothing', 'Electronics', 'Documents', 'Kitchen', 'Tools',
-    'Books', 'Furniture', 'Sports & Outdoor', 'Military kit', 'Sentimental', 'Other',
+    'Books', 'Furniture', 'Sports & Outdoor', 'Military kit', 'Surfboards', 'Sentimental', 'Other',
   ];
 
-  const DATA_VERSION = 2;
+  const DATA_VERSION = 3;
 
   // ---------- State ----------
 
@@ -34,12 +34,13 @@
   // Bring data saved by older versions of the app up to date.
   function migrate(s) {
     const version = s.version || 1;
-    if (version < 2) {
-      // v2 added the "Military kit" category.
-      if (!s.categories.some((c) => c.name.toLowerCase() === 'military kit')) {
-        s.categories.push({ id: uid(), name: 'Military kit' });
+    const addCategory = (name) => {
+      if (!s.categories.some((c) => c.name.toLowerCase() === name.toLowerCase())) {
+        s.categories.push({ id: uid(), name });
       }
-    }
+    };
+    if (version < 2) addCategory('Military kit'); // v2 added "Military kit"
+    if (version < 3) addCategory('Surfboards'); // v3 added "Surfboards"
     s.version = DATA_VERSION;
     return s;
   }
