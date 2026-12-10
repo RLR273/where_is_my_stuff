@@ -98,6 +98,12 @@ main {
 }
 .location-header h2 { margin: 0; }
 .location-header .address { margin: 0.1rem 0 0; color: var(--muted); }
+.location-description {
+  order: 3; flex-basis: 100%;
+  padding: 0.65rem 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere;
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 4px solid var(--primary); border-radius: var(--radius);
+}
 .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .toolbar select { padding: 0.45rem; font: inherit; border: 1px solid var(--border); border-radius: var(--radius); }
 

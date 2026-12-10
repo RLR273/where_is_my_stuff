@@ -8,8 +8,10 @@
 
   const DEFAULT_CATEGORIES = [
     'Clothing', 'Electronics', 'Documents', 'Kitchen', 'Tools',
-    'Books', 'Furniture', 'Sports & Outdoor', 'Sentimental', 'Other',
+    'Books', 'Furniture', 'Sports & Outdoor', 'Military kit', 'Sentimental', 'Other',
   ];
+
+  const DATA_VERSION = 2;
 
   // ---------- State ----------
 
@@ -17,7 +19,7 @@
 
   function defaultState() {
     return {
-      version: 1,
+      version: DATA_VERSION,
       locations: [],
       categories: DEFAULT_CATEGORIES.map((name) => ({ id: uid(), name })),
       items: [],
@@ -29,12 +31,25 @@
     return s && Array.isArray(s.locations) && Array.isArray(s.categories) && Array.isArray(s.items);
   }
 
+  // Bring data saved by older versions of the app up to date.
+  function migrate(s) {
+    const version = s.version || 1;
+    if (version < 2) {
+      // v2 added the "Military kit" category.
+      if (!s.categories.some((c) => c.name.toLowerCase() === 'military kit')) {
+        s.categories.push({ id: uid(), name: 'Military kit' });
+      }
+    }
+    s.version = DATA_VERSION;
+    return s;
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
-      return isValidState(parsed) ? parsed : defaultState();
+      return isValidState(parsed) ? migrate(parsed) : defaultState();
     } catch {
       return defaultState();
     }
@@ -144,6 +159,7 @@
       el('div', {},
         el('h2', {}, loc.name),
         loc.address ? el('p', { class: 'address' }, loc.address) : null),
+      loc.description ? el('div', { class: 'location-description' }, loc.description) : null,
       el('div', { class: 'toolbar' },
         el('label', { class: 'visually-hidden', for: 'category-filter' }, 'Filter by category'),
         categorySelect('category-filter', categoryFilter, true, (e) => { categoryFilter = e.target.value; render(); }),
@@ -338,6 +354,7 @@
     $('#location-dialog-title').textContent = loc ? 'Edit location' : 'Add location';
     locationForm.elements.name.value = loc ? loc.name : '';
     locationForm.elements.address.value = loc ? loc.address || '' : '';
+    locationForm.elements.description.value = loc ? loc.description || '' : '';
     locationDialog.showModal();
     locationForm.elements.name.focus();
   }
@@ -346,13 +363,14 @@
     e.preventDefault();
     const name = locationForm.elements.name.value.trim();
     const address = locationForm.elements.address.value.trim();
+    const description = locationForm.elements.description.value.trim();
     if (!name) return;
     const clash = state.locations.find((l) => l.name.toLowerCase() === name.toLowerCase() && l.id !== editingLocationId);
     if (clash) { toast(`You already have a location called ${clash.name}.`); return; }
     if (editingLocationId) {
-      Object.assign(byId(state.locations, editingLocationId), { name, address });
+      Object.assign(byId(state.locations, editingLocationId), { name, address, description });
     } else {
-      const loc = { id: uid(), name, address };
+      const loc = { id: uid(), name, address, description };
       state.locations.push(loc);
       state.activeLocationId = loc.id;
       clearSearch();
@@ -461,7 +479,7 @@
       const data = JSON.parse(await file.text());
       if (!isValidState(data)) throw new Error('bad format');
       if (!confirm(`Replace your current data with ${data.items.length} items from ${data.locations.length} locations in this file?`)) return;
-      state = data;
+      state = migrate(data);
       categoryFilter = 'all';
       clearSearch();
       save();

@@ -1,6 +1,6 @@
 // Service worker: lets the app open and work with no internet connection.
 // Bump CACHE_VERSION whenever app files change so phones pick up the update.
-const CACHE_VERSION = 'wims-v1';
+const CACHE_VERSION = 'wims-v2';
 const APP_FILES = [
   './',
   './index.html',
