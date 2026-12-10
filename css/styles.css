@@ -30,9 +30,14 @@ body {
 .topbar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem;
   padding: 0.75rem 1.25rem;
+  /* Keep clear of the notch / status bar when installed on a phone */
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
   background: #16324f; color: #fff;
 }
-.topbar h1 { margin: 0; font-size: 1.25rem; white-space: nowrap; }
+.topbar h1 { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 1.25rem; white-space: nowrap; }
+.logo { width: 1.9rem; height: 1.9rem; }
 .search { flex: 1 1 18rem; }
 .search input {
   width: 100%; padding: 0.55rem 0.8rem; font: inherit;
@@ -82,7 +87,10 @@ body {
 .tab-add { color: var(--primary); }
 
 /* Main */
-main { max-width: 60rem; margin: 0 auto; padding: 1.25rem; }
+main {
+  max-width: 60rem; margin: 0 auto; padding: 1.25rem;
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
 
 .location-header {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
@@ -161,8 +169,25 @@ dialog .narrow { flex: 0 0 6rem; }
 }
 .toast.show { opacity: 1; }
 
+/* Phones */
+body { -webkit-tap-highlight-color: transparent; }
+.tabs { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tabs::-webkit-scrollbar { display: none; }
+
 @media (max-width: 560px) {
-  .topbar h1 { font-size: 1.1rem; }
+  .topbar { padding-left: max(0.9rem, env(safe-area-inset-left)); padding-right: max(0.9rem, env(safe-area-inset-right)); }
+  .topbar h1 { font-size: 1.1rem; flex: 1; }
+  .search { order: 3; flex-basis: 100%; }
+  /* 16px stops iPhone zooming in when you tap a field */
+  .search input, dialog input, dialog select, dialog textarea, .toolbar select { font-size: 16px; }
+  .topbar-actions .btn { padding: 0.35rem 0.6rem; font-size: 0.85rem; }
+  .tabs { padding-left: 0.75rem; padding-right: 0.75rem; }
+  main { padding: 1rem 0.75rem; }
+  .toolbar { width: 100%; }
+  .toolbar select { flex: 1 1 100%; }
+  .toolbar .btn { flex: 1; white-space: nowrap; }
+  .toolbar .btn-primary { flex-basis: 100%; }
+  .btn-small { padding: 0.4rem 0.75rem; }
   dialog .row { flex-direction: column; }
   dialog .narrow { flex: 1; }
   .item { flex-direction: column; }

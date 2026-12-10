@@ -4,6 +4,13 @@ A simple web app for keeping track of where your belongings are across several l
 
 **Live app:** https://rlr273.github.io/where_is_my_stuff/
 
+## Install it on your phone
+
+The app installs to your home screen like a normal app, with its own icon. It opens full screen and works without an internet connection.
+
+- **iPhone (Safari):** open the live link, tap the Share button, then **Add to Home Screen**.
+- **Android (Chrome):** open the live link, tap the ⋮ menu, then **Install app** (or **Add to Home screen**).
+
 ## Features
 
 - **Location tabs:** one tab per place, with an optional town or postcode. Each tab shows how many items are there.
@@ -34,4 +41,9 @@ python3 -m http.server 8000
 index.html      Page markup and dialogs
 css/styles.css  Styles
 js/app.js       App logic: locations, items, categories, search, storage
+manifest.webmanifest  App name, colours and icons for installing on a phone
+sw.js           Service worker: caches the app so it works offline
+icons/          App icon (UK outline with a magnifying glass) in each size
 ```
+
+When you change any app file, bump `CACHE_VERSION` in `sw.js` (for example `wims-v2`) so installed copies pick up the update.
