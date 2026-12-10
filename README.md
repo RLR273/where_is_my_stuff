@@ -15,7 +15,7 @@ The app installs to your home screen like a normal app, with its own icon. It op
 
 - **Location tabs:** one tab per place, with an optional town or postcode and a description for useful notes (key holders, access codes, opening hours). Each tab shows how many items are there.
 - **Search everything:** the search box looks through every location at once, matching item names, categories, notes and the exact spot. Click "Open tab" on a result to go to that location.
-- **Categories:** items are grouped by category (Clothing, Electronics, Documents, Military kit, Surfboards, Tools and more). You can add, rename or delete categories, and filter a location by category.
+- **Categories:** items are grouped by category (Clothing, Shoes, Electronics, Documents, Military kit, Surfboards, Tools and more). You can add, rename or delete categories, and filter a location by category.
 - **Item details:** name, quantity, the exact spot (for example "Loft, blue box 3") and notes. Edit an item to change any of these, including moving it to another location.
 - **Backup:** Export downloads all your data as a JSON file, and Import loads it back.
 

@@ -7,11 +7,11 @@
   const STORAGE_KEY = 'where-is-my-stuff:v1';
 
   const DEFAULT_CATEGORIES = [
-    'Clothing', 'Electronics', 'Documents', 'Kitchen', 'Tools',
+    'Clothing', 'Shoes', 'Electronics', 'Documents', 'Kitchen', 'Tools',
     'Books', 'Furniture', 'Sports & Outdoor', 'Military kit', 'Surfboards', 'Sentimental', 'Other',
   ];
 
-  const DATA_VERSION = 3;
+  const DATA_VERSION = 4;
 
   // ---------- State ----------
 
@@ -41,6 +41,7 @@
     };
     if (version < 2) addCategory('Military kit'); // v2 added "Military kit"
     if (version < 3) addCategory('Surfboards'); // v3 added "Surfboards"
+    if (version < 4) addCategory('Shoes'); // v4 added "Shoes"
     s.version = DATA_VERSION;
     return s;
   }
